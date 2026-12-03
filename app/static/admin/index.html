@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi CMS</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/admin.css?v=2" />
+    <script>
+      // Aplica el tema guardado antes de pintar para evitar el destello de tema.
+      try {
+        var savedTheme = localStorage.getItem("cms_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (_) { /* sin localStorage: se usa el tema del sistema */ }
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">Mi CMS</div>
+        <nav id="nav" aria-label="Secciones">
+          <a href="#/blog" data-section="blog">Blog</a>
+          <a href="#/landing" data-section="landing">Landing</a>
+          <a href="#/sites" data-section="sites">Sitios</a>
+          <a href="#/metricas" data-section="metricas">Métricas</a>
+        </nav>
+        <div class="side-foot">
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">☾ Tema oscuro</button>
+          <a href="/docs" target="_blank" rel="noopener">Documentación de la API</a>
+        </div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <noscript><p>Este panel necesita JavaScript para funcionar.</p></noscript>
+      </main>
+    </div>
+    <div id="toasts" aria-live="polite"></div>
+    <script src="js/admin.js?v=3"></script>
+  </body>
+</html>
+
